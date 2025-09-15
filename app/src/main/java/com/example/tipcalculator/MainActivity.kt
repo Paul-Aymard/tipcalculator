@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -66,6 +68,7 @@ fun TipTimeLayout() {
         Spacer(modifier = Modifier.height(16.dp))
 
         EditNumberField(
+            leadingIcon = R.drawable.money,
             label = R.string.bill_amount,
             value = amountInput,
             onValueChanged = { amountInput = it },
@@ -75,6 +78,7 @@ fun TipTimeLayout() {
         )
 
         EditNumberField(
+            leadingIcon = R.drawable.percent,
             label = R.string.how_was_the_service,
             value = tipInput,
             onValueChanged = { tipInput = it },
@@ -99,12 +103,14 @@ fun TipTimeLayout() {
 @Composable
 fun EditNumberField(
     @StringRes label: Int,
+    @DrawableRes leadingIcon: Int,
     value: String,
     onValueChanged: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     TextField(
         value = value,
+        leadingIcon = { Icon(painter = painterResource(id = leadingIcon), null) },
         onValueChange = onValueChanged,
         label = { Text(stringResource(label)) },
         singleLine = true,
